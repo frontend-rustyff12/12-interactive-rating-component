@@ -30,66 +30,35 @@ export default function Card() {
           is appreciated to help us improve our offering!
         </p>
 
-        <div className="flex justify-between">
-          <button
-            value="1"
-            onClick={handleClick}
-            className={`${btnClass} ${
-              rating === "1"
-                ? "bg-cust-White text-cust-Grey-900"
-                : "text-cust-White"
-            }`}
-          >
-            1
-          </button>
-          <button
-            value="2"
-            onClick={handleClick}
-            className={`${btnClass} ${
-              rating === "2"
-                ? "bg-cust-White text-cust-Grey-900"
-                : "text-cust-White"
-            }`}
-          >
-            2
-          </button>
-          <button
-            value="3"
-            onClick={handleClick}
-            className={`${btnClass} ${
-              rating === "3"
-                ? "bg-cust-White text-cust-Grey-900"
-                : "text-cust-White"
-            }`}
-          >
-            3
-          </button>
-          <button
-            value="4"
-            onClick={handleClick}
-            className={`${btnClass} ${
-              rating === "4"
-                ? "bg-cust-White text-cust-Grey-900"
-                : "text-cust-White"
-            }`}
-          >
-            4
-          </button>
-          <button
-            value="5"
-            onClick={handleClick}
-            className={`${btnClass} ${
-              rating === "5"
-                ? "bg-cust-White text-cust-Grey-900"
-                : "text-cust-White"
-            }`}
-          >
-            5
-          </button>
+        <div
+          role="group"
+          aria-label="Rating selection"
+          className="flex justify-between"
+        >
+          {[1, 2, 3, 4, 5].map((value) => (
+            <button
+              key={value}
+              value={value}
+              onClick={handleClick}
+              className={`${btnClass} ${
+                rating === String(value)
+                  ? "bg-cust-White text-cust-Grey-900"
+                  : "text-cust-White"
+              }`}
+              aria-pressed={rating === String(value)}
+              aria-label={`Rate ${value} out of 5`}
+            >
+              {value}
+            </button>
+          ))}
         </div>
         <button
           onClick={handleSubmit}
-          className="bg-cust-Orange-500 p-3 uppercase font-overpass font-bold text-cust-Grey-900 rounded-3xl hover:bg-cust-White cursor-pointer"
+          className={`p-3 uppercase font-overpass font-bold bg-cust-Orange-500 text-cust-Grey-900 hover:bg-cust-White rounded-3xl ${
+            rating ? "cursor-pointer" : " cursor-not-allowed"
+          }`}
+          disabled={!rating}
+          aria-disabled={!rating}
         >
           Submit
         </button>
